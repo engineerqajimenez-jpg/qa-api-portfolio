@@ -1,0 +1,1523 @@
+{
+  "info": {
+    "_postman_id": "f3013c10-0d24-4375-9358-54ad87257e4b",
+    "name": "GX2-31598 | Create Checkitems on Checklist",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33649383"
+  },
+  "item": [
+    {
+      "name": "PRC",
+      "item": [
+        {
+          "name": "PRC: Tablero",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idTablero\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/boards/?name=Mi tablero de prueba&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "boards",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Mi tablero de prueba"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Lista",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idList\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/lists?name=Mi lista&idBoard={{idTablero}}&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Mi lista"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{idTablero}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Carta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCarta\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_Url}}/cards?idList={{idList}}&key={{Key}}&token={{Token }}&name=Mercado",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": "Mercado"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Cheklist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckList\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists?idCard={{idCarta}}&key={{Key}}&token={{Token }}&name=Lista de Supermercado",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists"
+              ],
+              "query": [
+                {
+                  "key": "idCard",
+                  "value": "{{idCarta}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": "Lista de Supermercado"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GX2-31599 | TS",
+      "item": [
+        {
+          "name": "GX2 - 31599 | TC1 | Validar crear un CheckItem exitosamente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists/:id/checkItems?name=Cebolla&key={{Key}}&token={{Token }}&pos=top&checked=true",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists",
+                ":id",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Cebolla"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "top",
+                  "type": "text"
+                },
+                {
+                  "key": "checked",
+                  "value": "true",
+                  "type": "text"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCheckList}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC2 | Validar NO crear un Checkitem al ingresar IdCheckList invalido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists/:id/checkItems?name=Zanahoria&key={{Key}}&token={{Token }}&pos=top&checked=false",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists",
+                ":id",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Zanahoria"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "top"
+                },
+                {
+                  "key": "checked",
+                  "value": "false"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCheckList}}1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC3 | Validar NO crear un CheckItem al dejar IdCheckList vacio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists/:id/checkItems?name=Papa&key={{Key}}&token={{Token }}&pos=top&checked=true",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists",
+                ":id",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Papa"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "top"
+                },
+                {
+                  "key": "checked",
+                  "value": "true"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC4 : Validar crear un CheckItem exitosamente al ingresar en campo name valor maximo de longitud permitida",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists/:id/checkItems?name=l universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.\nEl Big Bang: El Origen de Todo\nLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.\nLas Galaxias: Ciudades de Estrellas\nLas galaxias son enormes colecciones de estrellas, planetas, gas, polvo y materia oscura, unidas por la gravedad. Nuestra galaxia, la Vía Láctea, es solo una de los cientos de miles de millones de galaxias en el universo observable. Las galaxias vienen en diferentes formas y tamaños, desde espirales elegantes como la nuestra hasta elípticas masivas y galaxias irregulares con formas caóticas.\nLas Estrellas: Los Motores del Universo\nLas estrellas son los bloques de construcción fundamentales del universo. Nacen en nubes gigantes de gas y polvo llamadas nebulosas. A través de la gravedad, estas nubes colapsan y forman protoestrellas, que eventualmente se encienden cuando la presión y la temperatura en sus núcleos son lo suficientemente altas como para iniciar la fusión nuclear. Las estrellas pasan la mayor parte de sus vidas en la secuencia principal, fusionando hidrógeno en helio. Cuando agotan su combustible, las estrellas masivas explotan en supernovas, mientras que las estrellas más pequeñas, como nuestro Sol, se expanden en gigantes rojas antes de colapsar en enanas blancas.\nLos Planetas: Mundos Más Allá del Nuestro\nLos planetas son cuerpos celestes que orbitan alrededor de estrellas. Nuestro sistema solar tiene ocho planetas: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno. Más allá de nuestro sistema solar, los astrónomos han descubierto miles de exoplanetas, algunos de los cuales podrían albergar condiciones adecuadas para la vida. La búsqueda de planetas similares a la Tierra es una de las áreas más emocionantes de la astronomía moderna.\nLa Materia Oscura y la Energía Oscura: Los Misterios del Universo\nAunque podemos observar galaxias, estrellas y planetas, estos solo representan una pequeña fracción del universo. Aproximadamente el 27% del universo está compuesto de materia oscura, una sustancia invisible que no emite luz pero ejerce una fuerza gravitacional. Otro 68% es energía oscura, una fuerza misteriosa que está acelerando la expansión del universo. Juntas, la materia oscura y la energía oscura representan el 95% del universo, mientras que la materia ordinaria, la que podemos ver y tocar, es solo el 5%.\nLa Exploración Espacial: El Próximo Paso de la Humanidad\nLa exploración espacial ha sido uno de los mayores logros de la humanidad. Desde el lanzamiento del Sputnik 1 en 1957 hasta los aterrizajes en la Luna y las misiones a Marte, hemos ampliado nuestros horizontes más allá de la Tierra. Hoy en día, agencias espaciales como la NASA, la ESA y empresas privadas como SpaceX están trabajando en misiones para explorar Marte, establecer bases lunares y enviar humanos a asteroides y más allá.\nLa Vida en el Universo: ¿Estamos Solos?\nUna de las preguntas más profundas que nos hacemos es si estamos solos en el universo. La astrobiología es el campo de estudio que busca responder esta pregunta. Los científicos buscan signos de vida en otros planetas y lunas, como Europa, una luna de Júpiter con un océano subterráneo, o Encelado, una luna de Saturno que tiene géiseres de agua. Además, proyectos como el SETI (Búsqueda de Inteligencia Extraterrestre) escuchan señales de radio provenientes de otras civilizaciones.\nEl Futuro del Universo: ¿Qué Nos Espera?\nEl destino final del universo es un tema de intenso debate. Dependiendo de la cantidad de energía oscura y la tasa de expansión del universo, existen varios escenarios posibles. Uno de ellos es el Big Freeze, donde el universo continúa expandiéndose hasta que todas las estrellas se apaguen y la temperatura se acerque al cero absoluto. Otro escenario es el Big Crunch, donde la gravedad detendría la expansión y el universo colapsaría sobre sí mismo. También existe la posibilidad de un Big Rip, donde la energía oscura desgarre todo, desde galaxias hasta átomos.\nReflexión Final\nEl universo es un lugar asombroso y lleno de misterios. Cada descubrimiento nos acerca un poco más a comprender nuestro lugar en el cosmos, pero también nos recuerda lo mucho que aún no sabemos. Desde las partículas subatómicas hasta las galaxias más distantes, el universo es un lienzo infinito de maravillas que nos invita a explorar, aprender y soñar.\nEl universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.\nEl Big Bang: El Origen de Todo\nLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.\nLas Galaxias: Ciudades de Estrellas\nLas galaxias son enormes colecciones de estrellas, planetas, gas, polvo y materia oscura, unidas por la gravedad. Nuestra galaxia, la Vía Láctea, es solo una de los cientos de miles de millones de galaxias en el universo observable. Las galaxias vienen en diferentes formas y tamaños, desde espirales elegantes como la nuestra hasta elípticas masivas y galaxias irregulares con formas caóticas.\nLas Estrellas: Los Motores del Universo\nLas estrellas son los bloques de construcción fundamentales del universo. Nacen en nubes gigantes de gas y polvo llamadas nebulosas. A través de la gravedad, estas nubes colapsan y forman protoestrellas, que eventualmente se encienden cuando la presión y la temperatura en sus núcleos son lo suficientemente altas como para iniciar la fusión nuclear. Las estrellas pasan la mayor parte de sus vidas en la secuencia principal, fusionando hidrógeno en helio. Cuando agotan su combustible, las estrellas masivas explotan en supernovas, mientras que las estrellas más pequeñas, como nuestro Sol, se expanden en gigantes rojas antes de colapsar en enanas blancas.\nLos Planetas: Mundos Más Allá del Nuestro\nLos planetas son cuerpos celestes que orbitan alrededor de estrellas. Nuestro sistema solar tiene ocho planetas: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno. Más allá de nuestro sistema solar, los astrónomos han descubierto miles de exoplanetas, algunos de los cuales podrían albergar condiciones adecuadas para la vida. La búsqueda de planetas similares a la Tierra es una de las áreas más emocionantes de la astronomía moderna.\nLa Materia Oscura y la Energía Oscura: Los Misterios del Universo\nAunque podemos observar galaxias, estrellas y planetas, estos solo representan una pequeña fracción del universo. Aproximadamente el 27% del universo está compuesto de materia oscura, una sustancia invisible que no emite luz pero ejerce una fuerza gravitacional. Otro 68% es energía oscura, una fuerza misteriosa que está acelerando la expansión del universo. Juntas, la materia oscura y la energía oscura representan el 95% del universo, mientras que la materia ordinaria, la que podemos ver y tocar, es solo el 5%.\nLa Exploración Espacial: El Próximo Paso de la Humanidad\nLa exploración espacial ha sido uno de los mayores logros de la humanidad. Desde el lanzamiento del Sputnik 1 en 1957 hasta los aterrizajes en la Luna y las misiones a Marte, hemos ampliado nuestros horizontes más allá de la Tierra. Hoy en día, agencias espaciales como la NASA, la ESA y empresas privadas como SpaceX están trabajando en misiones para explorar Marte, establecer bases lunares y enviar humanos a asteroides y más allá.\nLa Vida en el Universo: ¿Estamos Solos?\nUna de las preguntas más profundas que nos hacemos es si estamos solos en el universo. La astrobiología es el campo de estudio que busca responder esta pregunta. Los científicos buscan signos de vida en otros planetas y lunas, como Europa, una luna de Júpiter con un océano subterráneo, o Encelado, una luna de Saturno que tiene géiseres de agua. Además, proyectos como el SETI (Búsqueda de Inteligencia Extraterrestre) escuchan señales de radio provenientes de otras civilizaciones.\nEl Futuro del Universo: ¿Qué Nos Espera?\nEl destino final del universo es un tema de intenso debate. Dependiendo de la cantidad de energía oscura y la tasa de expansión del universo, existen varios escenarios posibles. Uno de ellos es el Big Freeze, donde el universo continúa expandiéndose hasta que todas las estrellas se apaguen y la temperatura se acerque al cero absoluto. Otro escenario es el Big Crunch, donde la gravedad detendría la expansión y el universo colapsaría sobre sí mismo. También existe la posibilidad de un Big Rip, donde la energía oscura desgarre todo, desde galaxias hasta átomos.\nReflexión Final\nEl universo es un lugar asombroso y lleno de misterios. Cada descubrimiento nos acerca un poco más a comprender nuestro lugar en el cosmos, pero también nos recuerda lo mucho que aún no sabemos. Desde las partículas subatómicas hasta las galaxias más distantes, el universo es un lienzo infinito de maravillas que nos invita a explorar, aprender y soñar.\nEl universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.\n14:42\nEl Big Bang: El Origen de Todo\nLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.\nLas Galaxias: Ciudades de Estrellas\nLas galaxias son enormes colecciones de estrellas, planetas, gas, polvo y materia oscura, unidas por la gravedad. Nuestra galaxia, la Vía Láctea, es solo una de los cientos de miles de millones de galaxias en el universo observable. Las galaxias vienen en diferentes formas y tamaños, desde espirales elegantes como la nuestra hasta elípticas masivas y galaxias irregulares con formas caóticas.\nLas Estrellas: Los Motores del Universo\nLas estrellas son los bloques de construcción fundamentales del universo. Nacen en nubes gigantes de gas y polvo llamadas nebulosas. A través de la gravedad, estas nubes colapsan y forman protoestrellas, que eventualmente se encienden cuando la presión y la temperatura en sus núcleos son lo suficientemente altas como para iniciar la fusión nuclear. Las estrellas pasan la mayor parte de sus vidas en la secuencia principal, fusionando hidrógeno en helio. Cuando agotan su combustible, las estrellas masivas explotan en supernovas, mientras que las estrellas más pequeñas, como nuestro Sol, se expanden en gigantes rojas antes de colapsar en enanas blancas.\nLos Planetas: Mundos Más Allá del Nuestro\nLos planetas son cuerpos celestes que orbitan alrededor de estrellas. Nuestro sistema solar tiene ocho planetas: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno. Más allá de nuestro sistema solar, los astrónomos han descubierto miles de exoplanetas, algunos de los cuales podrían albergar condiciones adecuadas para la vida. La búsqueda de planetas similares a la Tierra es una de las áreas más emocionantes de la astronomía moderna.\nLa Materia Oscura y la Energía Oscura: Los Misterios del Universo\nAunque podemos observar galaxias, estrellas y planetas, estos solo representan una pequeña fracción del universo. Aproximadamente el 27% del universo está compuesto de materia oscura, una sustancia invisible que no emite luz pero ejerce una fuerza gravitacional. Otro 68% es energía oscura, una fuerza misteriosa que está acelerando la expansión del universo. Juntas, la materia oscura y la energía oscura representan el 95% del universo, mientras que la materia ordinaria, la que podemos ver y tocar, es solo el 5%.\nLa Exploración Espacial: El Próximo Paso de la Humanidad\nLa exploración espacial ha sido uno de los mayores logros de la humanidad. Desde el lanzamiento del Sputnik 1 en 1957 hasta los aterrizajes en la Luna y las misiones a Marte, hemos ampliado nuestros horizontes más allá de la Tierra. Hoy en día, agencias espaciales como la NASA, la ESA y empresas privadas como SpaceX están trabajando en misiones para explorar Marte, establecer bases lunares y enviar humanos a asteroides y más allá.\nLa Vida en el Universo: ¿Estamos Solos?\nUna de las preguntas más profundas que nos hacemos es si estamos solos en el universo. La astrobiología es el campo de estudio que busca responder esta pregunta. Los científicos buscan signos de vida en otros planetas y lunas, como Europa, una luna de Júpiter con un océano subterráneo, o Encelado, una luna de Saturno que tiene géiseres de agua. Además, proyectos como el SETI (Búsqueda de Inteligencia Extraterrestre) escuchan señales de radio provenientes de otras civilizaciones.\nEl Futuro del Universo: ¿Qué Nos Espera?\nEl destino final del universo es un tema de intenso debate. Dependiendo de la cantidad de energía oscura y la tasa de expansión del universo, existen varios escenarios posibles. Uno de ellos es el Big Freeze, donde el universo continúa expandiéndose hasta que todas las estrellas se apaguen y la temperatura se acerque al cero absoluto. Otro escenario es el Big Crunch, donde la gravedad detendría la expansión y el universo colapsaría sobre sí mismo. También existe la posibilidad de un Big Rip, donde la energía oscura desgarre todo, desde galaxias hasta átomos.Reflexión FinalEl universo es un lugar asombroso y lleno de misterios. Cada descubrimiento nos acerca un poco más a comprender nuestro lugar en el cosmos, pero también nos recuerda lo mucho que aún no sabemos. Desde las partículas subatómicas hasta las galaxias más distantes, el universo es un lienzo infinito de maravillas que nos invita a explorar, aprender y soñar.El universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.El Big Bang: El Origen de TodoLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.Las Galaxias: Ciudades de EstrellasLas galaxias son enormes colecciones de estrellas, pllagravedaNuestragalasdcddhasbdagsuddddddddddddddddddddddddddddddffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff&key={{Key}}&token={{Token }}&pos=top",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists",
+                ":id",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "l universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.\nEl Big Bang: El Origen de Todo\nLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.\nLas Galaxias: Ciudades de Estrellas\nLas galaxias son enormes colecciones de estrellas, planetas, gas, polvo y materia oscura, unidas por la gravedad. Nuestra galaxia, la Vía Láctea, es solo una de los cientos de miles de millones de galaxias en el universo observable. Las galaxias vienen en diferentes formas y tamaños, desde espirales elegantes como la nuestra hasta elípticas masivas y galaxias irregulares con formas caóticas.\nLas Estrellas: Los Motores del Universo\nLas estrellas son los bloques de construcción fundamentales del universo. Nacen en nubes gigantes de gas y polvo llamadas nebulosas. A través de la gravedad, estas nubes colapsan y forman protoestrellas, que eventualmente se encienden cuando la presión y la temperatura en sus núcleos son lo suficientemente altas como para iniciar la fusión nuclear. Las estrellas pasan la mayor parte de sus vidas en la secuencia principal, fusionando hidrógeno en helio. Cuando agotan su combustible, las estrellas masivas explotan en supernovas, mientras que las estrellas más pequeñas, como nuestro Sol, se expanden en gigantes rojas antes de colapsar en enanas blancas.\nLos Planetas: Mundos Más Allá del Nuestro\nLos planetas son cuerpos celestes que orbitan alrededor de estrellas. Nuestro sistema solar tiene ocho planetas: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno. Más allá de nuestro sistema solar, los astrónomos han descubierto miles de exoplanetas, algunos de los cuales podrían albergar condiciones adecuadas para la vida. La búsqueda de planetas similares a la Tierra es una de las áreas más emocionantes de la astronomía moderna.\nLa Materia Oscura y la Energía Oscura: Los Misterios del Universo\nAunque podemos observar galaxias, estrellas y planetas, estos solo representan una pequeña fracción del universo. Aproximadamente el 27% del universo está compuesto de materia oscura, una sustancia invisible que no emite luz pero ejerce una fuerza gravitacional. Otro 68% es energía oscura, una fuerza misteriosa que está acelerando la expansión del universo. Juntas, la materia oscura y la energía oscura representan el 95% del universo, mientras que la materia ordinaria, la que podemos ver y tocar, es solo el 5%.\nLa Exploración Espacial: El Próximo Paso de la Humanidad\nLa exploración espacial ha sido uno de los mayores logros de la humanidad. Desde el lanzamiento del Sputnik 1 en 1957 hasta los aterrizajes en la Luna y las misiones a Marte, hemos ampliado nuestros horizontes más allá de la Tierra. Hoy en día, agencias espaciales como la NASA, la ESA y empresas privadas como SpaceX están trabajando en misiones para explorar Marte, establecer bases lunares y enviar humanos a asteroides y más allá.\nLa Vida en el Universo: ¿Estamos Solos?\nUna de las preguntas más profundas que nos hacemos es si estamos solos en el universo. La astrobiología es el campo de estudio que busca responder esta pregunta. Los científicos buscan signos de vida en otros planetas y lunas, como Europa, una luna de Júpiter con un océano subterráneo, o Encelado, una luna de Saturno que tiene géiseres de agua. Además, proyectos como el SETI (Búsqueda de Inteligencia Extraterrestre) escuchan señales de radio provenientes de otras civilizaciones.\nEl Futuro del Universo: ¿Qué Nos Espera?\nEl destino final del universo es un tema de intenso debate. Dependiendo de la cantidad de energía oscura y la tasa de expansión del universo, existen varios escenarios posibles. Uno de ellos es el Big Freeze, donde el universo continúa expandiéndose hasta que todas las estrellas se apaguen y la temperatura se acerque al cero absoluto. Otro escenario es el Big Crunch, donde la gravedad detendría la expansión y el universo colapsaría sobre sí mismo. También existe la posibilidad de un Big Rip, donde la energía oscura desgarre todo, desde galaxias hasta átomos.\nReflexión Final\nEl universo es un lugar asombroso y lleno de misterios. Cada descubrimiento nos acerca un poco más a comprender nuestro lugar en el cosmos, pero también nos recuerda lo mucho que aún no sabemos. Desde las partículas subatómicas hasta las galaxias más distantes, el universo es un lienzo infinito de maravillas que nos invita a explorar, aprender y soñar.\nEl universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.\nEl Big Bang: El Origen de Todo\nLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.\nLas Galaxias: Ciudades de Estrellas\nLas galaxias son enormes colecciones de estrellas, planetas, gas, polvo y materia oscura, unidas por la gravedad. Nuestra galaxia, la Vía Láctea, es solo una de los cientos de miles de millones de galaxias en el universo observable. Las galaxias vienen en diferentes formas y tamaños, desde espirales elegantes como la nuestra hasta elípticas masivas y galaxias irregulares con formas caóticas.\nLas Estrellas: Los Motores del Universo\nLas estrellas son los bloques de construcción fundamentales del universo. Nacen en nubes gigantes de gas y polvo llamadas nebulosas. A través de la gravedad, estas nubes colapsan y forman protoestrellas, que eventualmente se encienden cuando la presión y la temperatura en sus núcleos son lo suficientemente altas como para iniciar la fusión nuclear. Las estrellas pasan la mayor parte de sus vidas en la secuencia principal, fusionando hidrógeno en helio. Cuando agotan su combustible, las estrellas masivas explotan en supernovas, mientras que las estrellas más pequeñas, como nuestro Sol, se expanden en gigantes rojas antes de colapsar en enanas blancas.\nLos Planetas: Mundos Más Allá del Nuestro\nLos planetas son cuerpos celestes que orbitan alrededor de estrellas. Nuestro sistema solar tiene ocho planetas: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno. Más allá de nuestro sistema solar, los astrónomos han descubierto miles de exoplanetas, algunos de los cuales podrían albergar condiciones adecuadas para la vida. La búsqueda de planetas similares a la Tierra es una de las áreas más emocionantes de la astronomía moderna.\nLa Materia Oscura y la Energía Oscura: Los Misterios del Universo\nAunque podemos observar galaxias, estrellas y planetas, estos solo representan una pequeña fracción del universo. Aproximadamente el 27% del universo está compuesto de materia oscura, una sustancia invisible que no emite luz pero ejerce una fuerza gravitacional. Otro 68% es energía oscura, una fuerza misteriosa que está acelerando la expansión del universo. Juntas, la materia oscura y la energía oscura representan el 95% del universo, mientras que la materia ordinaria, la que podemos ver y tocar, es solo el 5%.\nLa Exploración Espacial: El Próximo Paso de la Humanidad\nLa exploración espacial ha sido uno de los mayores logros de la humanidad. Desde el lanzamiento del Sputnik 1 en 1957 hasta los aterrizajes en la Luna y las misiones a Marte, hemos ampliado nuestros horizontes más allá de la Tierra. Hoy en día, agencias espaciales como la NASA, la ESA y empresas privadas como SpaceX están trabajando en misiones para explorar Marte, establecer bases lunares y enviar humanos a asteroides y más allá.\nLa Vida en el Universo: ¿Estamos Solos?\nUna de las preguntas más profundas que nos hacemos es si estamos solos en el universo. La astrobiología es el campo de estudio que busca responder esta pregunta. Los científicos buscan signos de vida en otros planetas y lunas, como Europa, una luna de Júpiter con un océano subterráneo, o Encelado, una luna de Saturno que tiene géiseres de agua. Además, proyectos como el SETI (Búsqueda de Inteligencia Extraterrestre) escuchan señales de radio provenientes de otras civilizaciones.\nEl Futuro del Universo: ¿Qué Nos Espera?\nEl destino final del universo es un tema de intenso debate. Dependiendo de la cantidad de energía oscura y la tasa de expansión del universo, existen varios escenarios posibles. Uno de ellos es el Big Freeze, donde el universo continúa expandiéndose hasta que todas las estrellas se apaguen y la temperatura se acerque al cero absoluto. Otro escenario es el Big Crunch, donde la gravedad detendría la expansión y el universo colapsaría sobre sí mismo. También existe la posibilidad de un Big Rip, donde la energía oscura desgarre todo, desde galaxias hasta átomos.\nReflexión Final\nEl universo es un lugar asombroso y lleno de misterios. Cada descubrimiento nos acerca un poco más a comprender nuestro lugar en el cosmos, pero también nos recuerda lo mucho que aún no sabemos. Desde las partículas subatómicas hasta las galaxias más distantes, el universo es un lienzo infinito de maravillas que nos invita a explorar, aprender y soñar.\nEl universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.\n14:42\nEl Big Bang: El Origen de Todo\nLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.\nLas Galaxias: Ciudades de Estrellas\nLas galaxias son enormes colecciones de estrellas, planetas, gas, polvo y materia oscura, unidas por la gravedad. Nuestra galaxia, la Vía Láctea, es solo una de los cientos de miles de millones de galaxias en el universo observable. Las galaxias vienen en diferentes formas y tamaños, desde espirales elegantes como la nuestra hasta elípticas masivas y galaxias irregulares con formas caóticas.\nLas Estrellas: Los Motores del Universo\nLas estrellas son los bloques de construcción fundamentales del universo. Nacen en nubes gigantes de gas y polvo llamadas nebulosas. A través de la gravedad, estas nubes colapsan y forman protoestrellas, que eventualmente se encienden cuando la presión y la temperatura en sus núcleos son lo suficientemente altas como para iniciar la fusión nuclear. Las estrellas pasan la mayor parte de sus vidas en la secuencia principal, fusionando hidrógeno en helio. Cuando agotan su combustible, las estrellas masivas explotan en supernovas, mientras que las estrellas más pequeñas, como nuestro Sol, se expanden en gigantes rojas antes de colapsar en enanas blancas.\nLos Planetas: Mundos Más Allá del Nuestro\nLos planetas son cuerpos celestes que orbitan alrededor de estrellas. Nuestro sistema solar tiene ocho planetas: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno. Más allá de nuestro sistema solar, los astrónomos han descubierto miles de exoplanetas, algunos de los cuales podrían albergar condiciones adecuadas para la vida. La búsqueda de planetas similares a la Tierra es una de las áreas más emocionantes de la astronomía moderna.\nLa Materia Oscura y la Energía Oscura: Los Misterios del Universo\nAunque podemos observar galaxias, estrellas y planetas, estos solo representan una pequeña fracción del universo. Aproximadamente el 27% del universo está compuesto de materia oscura, una sustancia invisible que no emite luz pero ejerce una fuerza gravitacional. Otro 68% es energía oscura, una fuerza misteriosa que está acelerando la expansión del universo. Juntas, la materia oscura y la energía oscura representan el 95% del universo, mientras que la materia ordinaria, la que podemos ver y tocar, es solo el 5%.\nLa Exploración Espacial: El Próximo Paso de la Humanidad\nLa exploración espacial ha sido uno de los mayores logros de la humanidad. Desde el lanzamiento del Sputnik 1 en 1957 hasta los aterrizajes en la Luna y las misiones a Marte, hemos ampliado nuestros horizontes más allá de la Tierra. Hoy en día, agencias espaciales como la NASA, la ESA y empresas privadas como SpaceX están trabajando en misiones para explorar Marte, establecer bases lunares y enviar humanos a asteroides y más allá.\nLa Vida en el Universo: ¿Estamos Solos?\nUna de las preguntas más profundas que nos hacemos es si estamos solos en el universo. La astrobiología es el campo de estudio que busca responder esta pregunta. Los científicos buscan signos de vida en otros planetas y lunas, como Europa, una luna de Júpiter con un océano subterráneo, o Encelado, una luna de Saturno que tiene géiseres de agua. Además, proyectos como el SETI (Búsqueda de Inteligencia Extraterrestre) escuchan señales de radio provenientes de otras civilizaciones.\nEl Futuro del Universo: ¿Qué Nos Espera?\nEl destino final del universo es un tema de intenso debate. Dependiendo de la cantidad de energía oscura y la tasa de expansión del universo, existen varios escenarios posibles. Uno de ellos es el Big Freeze, donde el universo continúa expandiéndose hasta que todas las estrellas se apaguen y la temperatura se acerque al cero absoluto. Otro escenario es el Big Crunch, donde la gravedad detendría la expansión y el universo colapsaría sobre sí mismo. También existe la posibilidad de un Big Rip, donde la energía oscura desgarre todo, desde galaxias hasta átomos.Reflexión FinalEl universo es un lugar asombroso y lleno de misterios. Cada descubrimiento nos acerca un poco más a comprender nuestro lugar en el cosmos, pero también nos recuerda lo mucho que aún no sabemos. Desde las partículas subatómicas hasta las galaxias más distantes, el universo es un lienzo infinito de maravillas que nos invita a explorar, aprender y soñar.El universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.El Big Bang: El Origen de TodoLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.Las Galaxias: Ciudades de EstrellasLas galaxias son enormes colecciones de estrellas, pllagravedaNuestragalasdcddhasbdagsuddddddddddddddddddddddddddddddffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "top"
+                },
+                {
+                  "key": "checked",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC5 : Validar crear un CheckItem exitosamente al ingresar EMOJI en campo name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists/:id/checkItems?name=Maiz 🌽&key={{Key}}&token={{Token }}&pos=8192&checked=false",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists",
+                ":id",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Maiz 🌽"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "8192"
+                },
+                {
+                  "key": "checked",
+                  "value": "false"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCheckList}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC6 : Validar NO crear un CheckItem al ingresar en campo name un valor que exceda la longitud permitida",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists/:id/checkItems?name=El universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.\nEl Big Bang: El Origen de Todo\nLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.\nLas Galaxias: Ciudades de Estrellas\nLas galaxias son enormes colecciones de estrellas, planetas, gas, polvo y materia oscura, unidas por la gravedad. Nuestra galaxia, la Vía Láctea, es solo una de los cientos de miles de millones de galaxias en el universo observable. Las galaxias vienen en diferentes formas y tamaños, desde espirales elegantes como la nuestra hasta elípticas masivas y galaxias irregulares con formas caóticas.\nLas Estrellas: Los Motores del Universo\nLas estrellas son los bloques de construcción fundamentales del universo. Nacen en nubes gigantes de gas y polvo llamadas nebulosas. A través de la gravedad, estas nubes colapsan y forman protoestrellas, que eventualmente se encienden cuando la presión y la temperatura en sus núcleos son lo suficientemente altas como para iniciar la fusión nuclear. Las estrellas pasan la mayor parte de sus vidas en la secuencia principal, fusionando hidrógeno en helio. Cuando agotan su combustible, las estrellas masivas explotan en supernovas, mientras que las estrellas más pequeñas, como nuestro Sol, se expanden en gigantes rojas antes de colapsar en enanas blancas.\nLos Planetas: Mundos Más Allá del Nuestro\nLos planetas son cuerpos celestes que orbitan alrededor de estrellas. Nuestro sistema solar tiene ocho planetas: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno. Más allá de nuestro sistema solar, los astrónomos han descubierto miles de exoplanetas, algunos de los cuales podrían albergar condiciones adecuadas para la vida. La búsqueda de planetas similares a la Tierra es una de las áreas más emocionantes de la astronomía moderna.\nLa Materia Oscura y la Energía Oscura: Los Misterios del Universo\nAunque podemos observar galaxias, estrellas y planetas, estos solo representan una pequeña fracción del universo. Aproximadamente el 27% del universo está compuesto de materia oscura, una sustancia invisible que no emite luz pero ejerce una fuerza gravitacional. Otro 68% es energía oscura, una fuerza misteriosa que está acelerando la expansión del universo. Juntas, la materia oscura y la energía oscura representan el 95% del universo, mientras que la materia ordinaria, la que podemos ver y tocar, es solo el 5%.\nLa Exploración Espacial: El Próximo Paso de la Humanidad\nLa exploración espacial ha sido uno de los mayores logros de la humanidad. Desde el lanzamiento del Sputnik 1 en 1957 hasta los aterrizajes en la Luna y las misiones a Marte, hemos ampliado nuestros horizontes más allá de la Tierra. Hoy en día, agencias espaciales como la NASA, la ESA y empresas privadas como SpaceX están trabajando en misiones para explorar Marte, establecer bases lunares y enviar humanos a asteroides y más allá.\nLa Vida en el Universo: ¿Estamos Solos?\nUna de las preguntas más profundas que nos hacemos es si estamos solos en el universo. La astrobiología es el campo de estudio que busca responder esta pregunta. Los científicos buscan signos de vida en otros planetas y lunas, como Europa, una luna de Júpiter con un océano subterráneo, o Encelado, una luna de Saturno que tiene géiseres de agua. Además, proyectos como el SETI (Búsqueda de Inteligencia Extraterrestre) escuchan señales de radio provenientes de otras civilizaciones.\nEl Futuro del Universo: ¿Qué Nos Espera?\nEl destino final del universo es un tema de intenso debate. Dependiendo de la cantidad de energía oscura y la tasa de expansión del universo, existen varios escenarios posibles. Uno de ellos es el Big Freeze, donde el universo continúa expandiéndose hasta que todas las estrellas se apaguen y la temperatura se acerque al cero absoluto. Otro escenario es el Big Crunch, donde la gravedad detendría la expansión y el universo colapsaría sobre sí mismo. También existe la posibilidad de un Big Rip, donde la energía oscura desgarre todo, desde galaxias hasta átomos.\nReflexión Final\nEl universo es un lugar asombroso y lleno de misterios. Cada descubrimiento nos acerca un poco más a comprender nuestro lugar en el cosmos, pero también nos recuerda lo mucho que aún no sabemos. Desde las partículas subatómicas hasta las galaxias más distantes, el universo es un lienzo infinito de maravillas que nos invita a explorar, aprender y soñar.\nEl universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.\nEl Big Bang: El Origen de Todo\nLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.\nLas Galaxias: Ciudades de Estrellas\nLas galaxias son enormes colecciones de estrellas, planetas, gas, polvo y materia oscura, unidas por la gravedad. Nuestra galaxia, la Vía Láctea, es solo una de los cientos de miles de millones de galaxias en el universo observable. Las galaxias vienen en diferentes formas y tamaños, desde espirales elegantes como la nuestra hasta elípticas masivas y galaxias irregulares con formas caóticas.\nLas Estrellas: Los Motores del Universo\nLas estrellas son los bloques de construcción fundamentales del universo. Nacen en nubes gigantes de gas y polvo llamadas nebulosas. A través de la gravedad, estas nubes colapsan y forman protoestrellas, que eventualmente se encienden cuando la presión y la temperatura en sus núcleos son lo suficientemente altas como para iniciar la fusión nuclear. Las estrellas pasan la mayor parte de sus vidas en la secuencia principal, fusionando hidrógeno en helio. Cuando agotan su combustible, las estrellas masivas explotan en supernovas, mientras que las estrellas más pequeñas, como nuestro Sol, se expanden en gigantes rojas antes de colapsar en enanas blancas.\nLos Planetas: Mundos Más Allá del Nuestro\nLos planetas son cuerpos celestes que orbitan alrededor de estrellas. Nuestro sistema solar tiene ocho planetas: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno. Más allá de nuestro sistema solar, los astrónomos han descubierto miles de exoplanetas, algunos de los cuales podrían albergar condiciones adecuadas para la vida. La búsqueda de planetas similares a la Tierra es una de las áreas más emocionantes de la astronomía moderna.\nLa Materia Oscura y la Energía Oscura: Los Misterios del Universo\nAunque podemos observar galaxias, estrellas y planetas, estos solo representan una pequeña fracción del universo. Aproximadamente el 27% del universo está compuesto de materia oscura, una sustancia invisible que no emite luz pero ejerce una fuerza gravitacional. Otro 68% es energía oscura, una fuerza misteriosa que está acelerando la expansión del universo. Juntas, la materia oscura y la energía oscura representan el 95% del universo, mientras que la materia ordinaria, la que podemos ver y tocar, es solo el 5%.\nLa Exploración Espacial: El Próximo Paso de la Humanidad\nLa exploración espacial ha sido uno de los mayores logros de la humanidad. Desde el lanzamiento del Sputnik 1 en 1957 hasta los aterrizajes en la Luna y las misiones a Marte, hemos ampliado nuestros horizontes más allá de la Tierra. Hoy en día, agencias espaciales como la NASA, la ESA y empresas privadas como SpaceX están trabajando en misiones para explorar Marte, establecer bases lunares y enviar humanos a asteroides y más allá.\nLa Vida en el Universo: ¿Estamos Solos?\nUna de las preguntas más profundas que nos hacemos es si estamos solos en el universo. La astrobiología es el campo de estudio que busca responder esta pregunta. Los científicos buscan signos de vida en otros planetas y lunas, como Europa, una luna de Júpiter con un océano subterráneo, o Encelado, una luna de Saturno que tiene géiseres de agua. Además, proyectos como el SETI (Búsqueda de Inteligencia Extraterrestre) escuchan señales de radio provenientes de otras civilizaciones.\nEl Futuro del Universo: ¿Qué Nos Espera?\nEl destino final del universo es un tema de intenso debate. Dependiendo de la cantidad de energía oscura y la tasa de expansión del universo, existen varios escenarios posibles. Uno de ellos es el Big Freeze, donde el universo continúa expandiéndose hasta que todas las estrellas se apaguen y la temperatura se acerque al cero absoluto. Otro escenario es el Big Crunch, donde la gravedad detendría la expansión y el universo colapsaría sobre sí mismo. También existe la posibilidad de un Big Rip, donde la energía oscura desgarre todo, desde galaxias hasta átomos.\nReflexión Final\nEl universo es un lugar asombroso y lleno de misterios. Cada descubrimiento nos acerca un poco más a comprender nuestro lugar en el cosmos, pero también nos recuerda lo mucho que aún no sabemos. Desde las partículas subatómicas hasta las galaxias más distantes, el universo es un lienzo infinito de maravillas que nos invita a explorar, aprender y soñar.\nEl universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.\n14:42\nEl Big Bang: El Origen de Todo\nLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.\nLas Galaxias: Ciudades de Estrellas\nLas galaxias son enormes colecciones de estrellas, planetas, gas, polvo y materia oscura, unidas por la gravedad. Nuestra galaxia, la Vía Láctea, es solo una de los cientos de miles de millones de galaxias en el universo observable. Las galaxias vienen en diferentes formas y tamaños, desde espirales elegantes como la nuestra hasta elípticas masivas y galaxias irregulares con formas caóticas.\nLas Estrellas: Los Motores del Universo\nLas estrellas son los bloques de construcción fundamentales del universo. Nacen en nubes gigantes de gas y polvo llamadas nebulosas. A través de la gravedad, estas nubes colapsan y forman protoestrellas, que eventualmente se encienden cuando la presión y la temperatura en sus núcleos son lo suficientemente altas como para iniciar la fusión nuclear. Las estrellas pasan la mayor parte de sus vidas en la secuencia principal, fusionando hidrógeno en helio. Cuando agotan su combustible, las estrellas masivas explotan en supernovas, mientras que las estrellas más pequeñas, como nuestro Sol, se expanden en gigantes rojas antes de colapsar en enanas blancas.\nLos Planetas: Mundos Más Allá del Nuestro\nLos planetas son cuerpos celestes que orbitan alrededor de estrellas. Nuestro sistema solar tiene ocho planetas: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno. Más allá de nuestro sistema solar, los astrónomos han descubierto miles de exoplanetas, algunos de los cuales podrían albergar condiciones adecuadas para la vida. La búsqueda de planetas similares a la Tierra es una de las áreas más emocionantes de la astronomía moderna.\nLa Materia Oscura y la Energía Oscura: Los Misterios del Universo\nAunque podemos observar galaxias, estrellas y planetas, estos solo representan una pequeña fracción del universo. Aproximadamente el 27% del universo está compuesto de materia oscura, una sustancia invisible que no emite luz pero ejerce una fuerza gravitacional. Otro 68% es energía oscura, una fuerza misteriosa que está acelerando la expansión del universo. Juntas, la materia oscura y la energía oscura representan el 95% del universo, mientras que la materia ordinaria, la que podemos ver y tocar, es solo el 5%.\nLa Exploración Espacial: El Próximo Paso de la Humanidad\nLa exploración espacial ha sido uno de los mayores logros de la humanidad. Desde el lanzamiento del Sputnik 1 en 1957 hasta los aterrizajes en la Luna y las misiones a Marte, hemos ampliado nuestros horizontes más allá de la Tierra. Hoy en día, agencias espaciales como la NASA, la ESA y empresas privadas como SpaceX están trabajando en misiones para explorar Marte, establecer bases lunares y enviar humanos a asteroides y más allá.\nLa Vida en el Universo: ¿Estamos Solos?\nUna de las preguntas más profundas que nos hacemos es si estamos solos en el universo. La astrobiología es el campo de estudio que busca responder esta pregunta. Los científicos buscan signos de vida en otros planetas y lunas, como Europa, una luna de Júpiter con un océano subterráneo, o Encelado, una luna de Saturno que tiene géiseres de agua. Además, proyectos como el SETI (Búsqueda de Inteligencia Extraterrestre) escuchan señales de radio provenientes de otras civilizaciones.\nEl Futuro del Universo: ¿Qué Nos Espera?\nEl destino final del universo es un tema de intenso debate. Dependiendo de la cantidad de energía oscura y la tasa de expansión del universo, existen varios escenarios posibles. Uno de ellos es el Big Freeze, donde el universo continúa expandiéndose hasta que todas las estrellas se apaguen y la temperatura se acerque al cero absoluto. Otro escenario es el Big Crunch, donde la gravedad detendría la expansión y el universo colapsaría sobre sí mismo. También existe la posibilidad de un Big Rip, donde la energía oscura desgarre todo, desde galaxias hasta átomos.\nReflexión Final\nEl universo es un lugar asombroso y lleno de misterios. Cada descubrimiento nos acerca un poco más a comprender nuestro lugar en el cosmos, pero también nos recuerda lo mucho que aún no sabemos. Desde las partículas subatómicas hasta las galaxias más distantes, el universo es un lienzo infinito de maravillas que nos invita a explorar, aprender y soñar.\nEl universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.\nEl Big Bang: El Origen de Todo\nLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.\nLas Galaxias: Ciudades de Estrellas\nLas galaxias son enormes colecciones de estrellas, planetas, gas, polvo y materia oscura, unidas por la gravedad. Nuestra galasdcddhasbdagsuddddddddddddddddddddddddddddddd&key={{Key}}&token={{Token }}&pos=bottom&checked=false",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists",
+                ":id",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "El universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.\nEl Big Bang: El Origen de Todo\nLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.\nLas Galaxias: Ciudades de Estrellas\nLas galaxias son enormes colecciones de estrellas, planetas, gas, polvo y materia oscura, unidas por la gravedad. Nuestra galaxia, la Vía Láctea, es solo una de los cientos de miles de millones de galaxias en el universo observable. Las galaxias vienen en diferentes formas y tamaños, desde espirales elegantes como la nuestra hasta elípticas masivas y galaxias irregulares con formas caóticas.\nLas Estrellas: Los Motores del Universo\nLas estrellas son los bloques de construcción fundamentales del universo. Nacen en nubes gigantes de gas y polvo llamadas nebulosas. A través de la gravedad, estas nubes colapsan y forman protoestrellas, que eventualmente se encienden cuando la presión y la temperatura en sus núcleos son lo suficientemente altas como para iniciar la fusión nuclear. Las estrellas pasan la mayor parte de sus vidas en la secuencia principal, fusionando hidrógeno en helio. Cuando agotan su combustible, las estrellas masivas explotan en supernovas, mientras que las estrellas más pequeñas, como nuestro Sol, se expanden en gigantes rojas antes de colapsar en enanas blancas.\nLos Planetas: Mundos Más Allá del Nuestro\nLos planetas son cuerpos celestes que orbitan alrededor de estrellas. Nuestro sistema solar tiene ocho planetas: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno. Más allá de nuestro sistema solar, los astrónomos han descubierto miles de exoplanetas, algunos de los cuales podrían albergar condiciones adecuadas para la vida. La búsqueda de planetas similares a la Tierra es una de las áreas más emocionantes de la astronomía moderna.\nLa Materia Oscura y la Energía Oscura: Los Misterios del Universo\nAunque podemos observar galaxias, estrellas y planetas, estos solo representan una pequeña fracción del universo. Aproximadamente el 27% del universo está compuesto de materia oscura, una sustancia invisible que no emite luz pero ejerce una fuerza gravitacional. Otro 68% es energía oscura, una fuerza misteriosa que está acelerando la expansión del universo. Juntas, la materia oscura y la energía oscura representan el 95% del universo, mientras que la materia ordinaria, la que podemos ver y tocar, es solo el 5%.\nLa Exploración Espacial: El Próximo Paso de la Humanidad\nLa exploración espacial ha sido uno de los mayores logros de la humanidad. Desde el lanzamiento del Sputnik 1 en 1957 hasta los aterrizajes en la Luna y las misiones a Marte, hemos ampliado nuestros horizontes más allá de la Tierra. Hoy en día, agencias espaciales como la NASA, la ESA y empresas privadas como SpaceX están trabajando en misiones para explorar Marte, establecer bases lunares y enviar humanos a asteroides y más allá.\nLa Vida en el Universo: ¿Estamos Solos?\nUna de las preguntas más profundas que nos hacemos es si estamos solos en el universo. La astrobiología es el campo de estudio que busca responder esta pregunta. Los científicos buscan signos de vida en otros planetas y lunas, como Europa, una luna de Júpiter con un océano subterráneo, o Encelado, una luna de Saturno que tiene géiseres de agua. Además, proyectos como el SETI (Búsqueda de Inteligencia Extraterrestre) escuchan señales de radio provenientes de otras civilizaciones.\nEl Futuro del Universo: ¿Qué Nos Espera?\nEl destino final del universo es un tema de intenso debate. Dependiendo de la cantidad de energía oscura y la tasa de expansión del universo, existen varios escenarios posibles. Uno de ellos es el Big Freeze, donde el universo continúa expandiéndose hasta que todas las estrellas se apaguen y la temperatura se acerque al cero absoluto. Otro escenario es el Big Crunch, donde la gravedad detendría la expansión y el universo colapsaría sobre sí mismo. También existe la posibilidad de un Big Rip, donde la energía oscura desgarre todo, desde galaxias hasta átomos.\nReflexión Final\nEl universo es un lugar asombroso y lleno de misterios. Cada descubrimiento nos acerca un poco más a comprender nuestro lugar en el cosmos, pero también nos recuerda lo mucho que aún no sabemos. Desde las partículas subatómicas hasta las galaxias más distantes, el universo es un lienzo infinito de maravillas que nos invita a explorar, aprender y soñar.\nEl universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.\nEl Big Bang: El Origen de Todo\nLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.\nLas Galaxias: Ciudades de Estrellas\nLas galaxias son enormes colecciones de estrellas, planetas, gas, polvo y materia oscura, unidas por la gravedad. Nuestra galaxia, la Vía Láctea, es solo una de los cientos de miles de millones de galaxias en el universo observable. Las galaxias vienen en diferentes formas y tamaños, desde espirales elegantes como la nuestra hasta elípticas masivas y galaxias irregulares con formas caóticas.\nLas Estrellas: Los Motores del Universo\nLas estrellas son los bloques de construcción fundamentales del universo. Nacen en nubes gigantes de gas y polvo llamadas nebulosas. A través de la gravedad, estas nubes colapsan y forman protoestrellas, que eventualmente se encienden cuando la presión y la temperatura en sus núcleos son lo suficientemente altas como para iniciar la fusión nuclear. Las estrellas pasan la mayor parte de sus vidas en la secuencia principal, fusionando hidrógeno en helio. Cuando agotan su combustible, las estrellas masivas explotan en supernovas, mientras que las estrellas más pequeñas, como nuestro Sol, se expanden en gigantes rojas antes de colapsar en enanas blancas.\nLos Planetas: Mundos Más Allá del Nuestro\nLos planetas son cuerpos celestes que orbitan alrededor de estrellas. Nuestro sistema solar tiene ocho planetas: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno. Más allá de nuestro sistema solar, los astrónomos han descubierto miles de exoplanetas, algunos de los cuales podrían albergar condiciones adecuadas para la vida. La búsqueda de planetas similares a la Tierra es una de las áreas más emocionantes de la astronomía moderna.\nLa Materia Oscura y la Energía Oscura: Los Misterios del Universo\nAunque podemos observar galaxias, estrellas y planetas, estos solo representan una pequeña fracción del universo. Aproximadamente el 27% del universo está compuesto de materia oscura, una sustancia invisible que no emite luz pero ejerce una fuerza gravitacional. Otro 68% es energía oscura, una fuerza misteriosa que está acelerando la expansión del universo. Juntas, la materia oscura y la energía oscura representan el 95% del universo, mientras que la materia ordinaria, la que podemos ver y tocar, es solo el 5%.\nLa Exploración Espacial: El Próximo Paso de la Humanidad\nLa exploración espacial ha sido uno de los mayores logros de la humanidad. Desde el lanzamiento del Sputnik 1 en 1957 hasta los aterrizajes en la Luna y las misiones a Marte, hemos ampliado nuestros horizontes más allá de la Tierra. Hoy en día, agencias espaciales como la NASA, la ESA y empresas privadas como SpaceX están trabajando en misiones para explorar Marte, establecer bases lunares y enviar humanos a asteroides y más allá.\nLa Vida en el Universo: ¿Estamos Solos?\nUna de las preguntas más profundas que nos hacemos es si estamos solos en el universo. La astrobiología es el campo de estudio que busca responder esta pregunta. Los científicos buscan signos de vida en otros planetas y lunas, como Europa, una luna de Júpiter con un océano subterráneo, o Encelado, una luna de Saturno que tiene géiseres de agua. Además, proyectos como el SETI (Búsqueda de Inteligencia Extraterrestre) escuchan señales de radio provenientes de otras civilizaciones.\nEl Futuro del Universo: ¿Qué Nos Espera?\nEl destino final del universo es un tema de intenso debate. Dependiendo de la cantidad de energía oscura y la tasa de expansión del universo, existen varios escenarios posibles. Uno de ellos es el Big Freeze, donde el universo continúa expandiéndose hasta que todas las estrellas se apaguen y la temperatura se acerque al cero absoluto. Otro escenario es el Big Crunch, donde la gravedad detendría la expansión y el universo colapsaría sobre sí mismo. También existe la posibilidad de un Big Rip, donde la energía oscura desgarre todo, desde galaxias hasta átomos.\nReflexión Final\nEl universo es un lugar asombroso y lleno de misterios. Cada descubrimiento nos acerca un poco más a comprender nuestro lugar en el cosmos, pero también nos recuerda lo mucho que aún no sabemos. Desde las partículas subatómicas hasta las galaxias más distantes, el universo es un lienzo infinito de maravillas que nos invita a explorar, aprender y soñar.\nEl universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.\n14:42\nEl Big Bang: El Origen de Todo\nLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.\nLas Galaxias: Ciudades de Estrellas\nLas galaxias son enormes colecciones de estrellas, planetas, gas, polvo y materia oscura, unidas por la gravedad. Nuestra galaxia, la Vía Láctea, es solo una de los cientos de miles de millones de galaxias en el universo observable. Las galaxias vienen en diferentes formas y tamaños, desde espirales elegantes como la nuestra hasta elípticas masivas y galaxias irregulares con formas caóticas.\nLas Estrellas: Los Motores del Universo\nLas estrellas son los bloques de construcción fundamentales del universo. Nacen en nubes gigantes de gas y polvo llamadas nebulosas. A través de la gravedad, estas nubes colapsan y forman protoestrellas, que eventualmente se encienden cuando la presión y la temperatura en sus núcleos son lo suficientemente altas como para iniciar la fusión nuclear. Las estrellas pasan la mayor parte de sus vidas en la secuencia principal, fusionando hidrógeno en helio. Cuando agotan su combustible, las estrellas masivas explotan en supernovas, mientras que las estrellas más pequeñas, como nuestro Sol, se expanden en gigantes rojas antes de colapsar en enanas blancas.\nLos Planetas: Mundos Más Allá del Nuestro\nLos planetas son cuerpos celestes que orbitan alrededor de estrellas. Nuestro sistema solar tiene ocho planetas: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno. Más allá de nuestro sistema solar, los astrónomos han descubierto miles de exoplanetas, algunos de los cuales podrían albergar condiciones adecuadas para la vida. La búsqueda de planetas similares a la Tierra es una de las áreas más emocionantes de la astronomía moderna.\nLa Materia Oscura y la Energía Oscura: Los Misterios del Universo\nAunque podemos observar galaxias, estrellas y planetas, estos solo representan una pequeña fracción del universo. Aproximadamente el 27% del universo está compuesto de materia oscura, una sustancia invisible que no emite luz pero ejerce una fuerza gravitacional. Otro 68% es energía oscura, una fuerza misteriosa que está acelerando la expansión del universo. Juntas, la materia oscura y la energía oscura representan el 95% del universo, mientras que la materia ordinaria, la que podemos ver y tocar, es solo el 5%.\nLa Exploración Espacial: El Próximo Paso de la Humanidad\nLa exploración espacial ha sido uno de los mayores logros de la humanidad. Desde el lanzamiento del Sputnik 1 en 1957 hasta los aterrizajes en la Luna y las misiones a Marte, hemos ampliado nuestros horizontes más allá de la Tierra. Hoy en día, agencias espaciales como la NASA, la ESA y empresas privadas como SpaceX están trabajando en misiones para explorar Marte, establecer bases lunares y enviar humanos a asteroides y más allá.\nLa Vida en el Universo: ¿Estamos Solos?\nUna de las preguntas más profundas que nos hacemos es si estamos solos en el universo. La astrobiología es el campo de estudio que busca responder esta pregunta. Los científicos buscan signos de vida en otros planetas y lunas, como Europa, una luna de Júpiter con un océano subterráneo, o Encelado, una luna de Saturno que tiene géiseres de agua. Además, proyectos como el SETI (Búsqueda de Inteligencia Extraterrestre) escuchan señales de radio provenientes de otras civilizaciones.\nEl Futuro del Universo: ¿Qué Nos Espera?\nEl destino final del universo es un tema de intenso debate. Dependiendo de la cantidad de energía oscura y la tasa de expansión del universo, existen varios escenarios posibles. Uno de ellos es el Big Freeze, donde el universo continúa expandiéndose hasta que todas las estrellas se apaguen y la temperatura se acerque al cero absoluto. Otro escenario es el Big Crunch, donde la gravedad detendría la expansión y el universo colapsaría sobre sí mismo. También existe la posibilidad de un Big Rip, donde la energía oscura desgarre todo, desde galaxias hasta átomos.\nReflexión Final\nEl universo es un lugar asombroso y lleno de misterios. Cada descubrimiento nos acerca un poco más a comprender nuestro lugar en el cosmos, pero también nos recuerda lo mucho que aún no sabemos. Desde las partículas subatómicas hasta las galaxias más distantes, el universo es un lienzo infinito de maravillas que nos invita a explorar, aprender y soñar.\nEl universo es un vasto e intrigante lugar que ha fascinado a la humanidad desde tiempos inmemoriales. Desde las primeras civilizaciones que observaban las estrellas hasta los modernos telescopios que exploran galaxias distantes, nuestra comprensión del cosmos ha evolucionado enormemente. Sin embargo, a pesar de los avances científicos, el universo sigue siendo un misterio en muchos aspectos.\nEl Big Bang: El Origen de Todo\nLa teoría del Big Bang es la explicación más aceptada sobre el origen del universo. Según esta teoría, hace aproximadamente 13,800 millones de años, el universo comenzó como una singularidad infinitamente densa y caliente. En una fracción de segundo, se expandió exponencialmente en un evento conocido como inflación cósmica. Esta expansión continuó, y con el tiempo, la materia y la energía se enfriaron lo suficiente como para formar átomos, estrellas y galaxias.\nLas Galaxias: Ciudades de Estrellas\nLas galaxias son enormes colecciones de estrellas, planetas, gas, polvo y materia oscura, unidas por la gravedad. Nuestra galasdcddhasbdagsuddddddddddddddddddddddddddddddd"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "bottom"
+                },
+                {
+                  "key": "checked",
+                  "value": "false"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCheckList}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC7 : Validar NO crear un CheckItem al dejar campo name vacio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists/:id/checkItems?name=&key={{Key}}&token={{Token }}&pos=top&checked=false",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists",
+                ":id",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": ""
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "top"
+                },
+                {
+                  "key": "checked",
+                  "value": "false"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCheckList}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC8 : Validar crear un CheckItem al ingresar en pos valor TOP",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists/:id/checkItems?name=Corn flakes&key={{Key}}&token={{Token }}&pos=top&checked=true",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists",
+                ":id",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Corn flakes"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "top"
+                },
+                {
+                  "key": "checked",
+                  "value": "true"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCheckList}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC9 : Validar crear un CheckItem al ingresar en pos valor BOTTOM",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists/:id/checkItems?name=Tomate&key={{Key}}&token={{Token }}&pos=bottom&checked=true",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists",
+                ":id",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Tomate"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "bottom"
+                },
+                {
+                  "key": "checked",
+                  "value": "true"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCheckList}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC10 :  Validar NO crear un CheckItem al ingresar un valor negativo en campo pos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists/:id/checkItems?name=Lechuga&key={{Key}}&token={{Token }}&pos=-5&checked=true",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists",
+                ":id",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Lechuga"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "-5"
+                },
+                {
+                  "key": "checked",
+                  "value": "true"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCheckList}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC11 : Validar NO crear un CheckItem al ingresar en campo pos un valor invalido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists/:id/checkItems?name=Pepperoni&key={{Key}}&token={{Token }}&pos=right&checked=true",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists",
+                ":id",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Pepperoni"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "right"
+                },
+                {
+                  "key": "checked",
+                  "value": "true"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCheckList}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC12 : Validar NO crear un CheckItem al dejar campo pos vacio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists/:id/checkItems?name=Salsa de tomate&key={{Key}}&token={{Token }}&pos=&checked=true",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists",
+                ":id",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Salsa de tomate"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": ""
+                },
+                {
+                  "key": "checked",
+                  "value": "true"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCheckList}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC13 : Validar crear un CheckItem checked al  ingresar en campo checked true",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists/:id/checkItems?name=Mayonesa&key={{Key}}&token={{Token }}&pos=top&checked=true",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists",
+                ":id",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Mayonesa"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "top"
+                },
+                {
+                  "key": "checked",
+                  "value": "true"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCheckList}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC14 : Validar crear un CheckItem deschecked al  ingresar en campo checked false",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists/:id/checkItems?name=Mostaza&key={{Key}}&token={{Token }}&pos=top&checked=false",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists",
+                ":id",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Mostaza"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "top"
+                },
+                {
+                  "key": "checked",
+                  "value": "false"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCheckList}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC15 : Validar crear un CheckItem deschecked al dejar campo checked vacio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/checklists/:id/checkItems?name=Pan&key={{Key}}&token={{Token }}&pos=top&checked=",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "checklists",
+                ":id",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Pan"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "top"
+                },
+                {
+                  "key": "checked",
+                  "value": ""
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC16 : Validar obtener datos de un checkitem exitosamente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/checkItem/:idCheckItem?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "checkItem",
+                ":idCheckItem"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Cebolla",
+                  "disabled": true
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "top",
+                  "disabled": true
+                },
+                {
+                  "key": "checked",
+                  "value": "true",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCarta}}"
+                },
+                {
+                  "key": "idCheckItem",
+                  "value": "{{idCheckItem}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC17 : Validar NO obtener datos de un checkitem al ingresar en campo IdCard data invalida",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/checkItem/:idCheckItem?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "checkItem",
+                ":idCheckItem"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Cebolla",
+                  "disabled": true
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "top",
+                  "disabled": true
+                },
+                {
+                  "key": "checked",
+                  "value": "true",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCarta}}1"
+                },
+                {
+                  "key": "idCheckItem",
+                  "value": "{{idCheckItem}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC18 : Validar NO obtener datos de un checkitem al dejar campo IdCard vacio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/checkItem/:idCheckItem?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "checkItem",
+                ":idCheckItem"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Cebolla",
+                  "disabled": true
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "top",
+                  "disabled": true
+                },
+                {
+                  "key": "checked",
+                  "value": "true",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                },
+                {
+                  "key": "idCheckItem",
+                  "value": "{{idCheckItem}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC19 : Validar NO obtener datos de un checkitem al ingresar en campo IdCheckItem data invalida",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/checkItem/:idCheckItem?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "checkItem",
+                ":idCheckItem"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Cebolla",
+                  "disabled": true
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "top",
+                  "disabled": true
+                },
+                {
+                  "key": "checked",
+                  "value": "true",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCarta}}"
+                },
+                {
+                  "key": "idCheckItem",
+                  "value": "{{idCheckItem}}1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2 - 31599 | TC20 : Validar NO obtener datos de un checkitem al dejar campo IdCheckItem vacio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCheckItem\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/checkItem/:idCheckItem?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "checkItem",
+                ":idCheckItem"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Cebolla",
+                  "disabled": true
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "pos",
+                  "value": "top",
+                  "disabled": true
+                },
+                {
+                  "key": "checked",
+                  "value": "true",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCarta}}"
+                },
+                {
+                  "key": "idCheckItem",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}lists/{id}/moveAllCards?idBoard={{idTablero}}&idList={{idList}}&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}lists"
+              ],
+              "path": [
+                "{id}",
+                "moveAllCards"
+              ],
+              "query": [
+                {
+                  "key": "idBoard",
+                  "value": "{{idTablero}}"
+                },
+                {
+                  "key": "idList",
+                  "value": "{{idList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "idTablero",
+      "value": ""
+    },
+    {
+      "key": "idList",
+      "value": ""
+    },
+    {
+      "key": "idCarta",
+      "value": ""
+    },
+    {
+      "key": "idCheckList",
+      "value": ""
+    },
+    {
+      "key": "idCheckItem",
+      "value": ""
+    }
+  ]
+}

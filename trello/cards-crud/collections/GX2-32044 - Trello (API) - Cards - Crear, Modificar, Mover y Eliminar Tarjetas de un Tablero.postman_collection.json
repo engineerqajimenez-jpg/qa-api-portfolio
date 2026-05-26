@@ -1,0 +1,1360 @@
+{
+  "info": {
+    "_postman_id": "b5284c0d-09ed-4d95-8b6e-9100df51e2bb",
+    "name": "GX2-32044 | Trello (API) | Cards | Crear, Modificar, Mover y Eliminar Tarjetas de un Tablero",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33649383"
+  },
+  "item": [
+    {
+      "name": "PRC",
+      "item": [
+        {
+          "name": "PRC: IdMember",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idMember\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_Url}}/members/:id?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "members",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "5e2ad8728a39eb2834565b93"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Tablero",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idTablero\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/boards/?name=3er tablero&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "boards",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "3er tablero"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Lista Backlog",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idListBacklog\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/lists?name=Lista Backlog&idBoard={{idTablero}}&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Lista Backlog"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{idTablero}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Lista Active",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idListActive\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/lists?name=Lista Active&idBoard={{idTablero}}&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Lista Active"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{idTablero}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Lista Done",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idListDone\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/lists?name=Lista Done&idBoard={{idTablero}}&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Lista Done"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{idTablero}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GX2-32045 | Test Set C",
+      "item": [
+        {
+          "name": "GX2-32045 | TC1: Validar crear una carta en la lista Active",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json(); \r",
+                  "pm.collectionVariables.set(\"IdPrimeraCarta\", body.id)\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_Url}}/cards?idList={{idListActive}}&key={{Key}}&token={{Token }}&name=Primera",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idListActive}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": "Primera"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC2: Validar NO crear un carta al tener IdList invalido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_Url}}/cards?idList={{idListActe}}&key={{Key}}&token={{Token }}&name=Primera",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idListActe}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": "Primera"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC3: Validar crear un nuevo Label en una carta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idLabel\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/labels?color=purple&key={{Key}}&token={{Token }}&name= Aqui pase yo",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "labels"
+              ],
+              "query": [
+                {
+                  "key": "color",
+                  "value": "purple"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": " Aqui pase yo"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC4: Validar NO crear un nuevo label con IdCard invalido",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/labels?color=purple&key={{Key}}&token={{Token }}&name= Aqui pase yo",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "labels"
+              ],
+              "query": [
+                {
+                  "key": "color",
+                  "value": "purple"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": " Aqui pase yo"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCaa}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC5: Validar NO crear un nuevo label con un color invalido",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/labels?color=rosado&key={{Key}}&token={{Token }}&name= Aqui pase yo",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "labels"
+              ],
+              "query": [
+                {
+                  "key": "color",
+                  "value": "rosado"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": " Aqui pase yo"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC6: Validar agregar un nuevo member en una carta",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/idMembers?key={{Key}}&token={{Token }}&value=5e2ad8728a39eb2834565b93",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "idMembers"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "value",
+                  "value": "5e2ad8728a39eb2834565b93",
+                  "type": "text"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC7: Validar NO agregar un member en una carta con IdMember invalido",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/idMembers?key={{Key}}&token={{Token }}&value=5e2ad8728a39eb283493",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "idMembers"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "value",
+                  "value": "5e2ad8728a39eb283493"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC8: Validar añadir un comentario en una carta exitosamente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idComent\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/actions/comments?text=Mi ultima US&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "actions",
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "Mi ultima US"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC9: Validar NO añadir un comentario en una carta con texto vacio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/actions/comments?text=&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "actions",
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": ""
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC1: Validar crear una carta en la lista Backlog Copy",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/:id?key={{Key}}&token={{Token }}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "67d10eb11aaeded4229342cf"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC1: Validar crear una carta en la lista Backlog Copy 2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_Url}}/members/:id?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "members",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "5e2ad8728a39eb2834565b93"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GX2-32045 | Test Set U",
+      "item": [
+        {
+          "name": "GX2-32045 | TC10: Validar actualizar una carta exitosamente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n      \"cover\": {\r\n    \"color\": \"yellow\",\r\n    \"size\": \"full\",\r\n    \"brightness\": \"light\"\r\n    \r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards/:id?key={{Key}}&token={{Token }}&name=Primera actualizacion ",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": "Primera actualizacion "
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC11: Validar NO actualizar una carta con IdCard invalido",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id?key={{Key}}&token={{Token }}&name=Primera actualizacion ",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": "Primera actualizacion "
+                },
+                {
+                  "key": "cover",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCartaytjtyjty"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC12: Validar actualizar la carta de forma closed (True)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n      \"cover\": {\r\n    \"color\": \"red\",\r\n    \"size\": \"full\",\r\n    \"brightness\": \"light\"\r\n    \r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards/:id?key={{Key}}&token={{Token }}&name=Primera actualizacion &closed=false",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": "Primera actualizacion "
+                },
+                {
+                  "key": "closed",
+                  "value": "false"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GX2-32045 | Test Set M",
+      "item": [
+        {
+          "name": "GX2-32045 | TC13: Validar mover cards de lista Active a lista Done",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/lists/:id/moveAllCards?idBoard={{idTablero}}&idList={{idListDone}}&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "lists",
+                ":id",
+                "moveAllCards"
+              ],
+              "query": [
+                {
+                  "key": "idBoard",
+                  "value": "{{idTablero}}"
+                },
+                {
+                  "key": "idList",
+                  "value": "{{idListDone}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idListActive}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GX2-32045 | Test Set D",
+      "item": [
+        {
+          "name": "GX2-32045 | TC14: Validar borrar un comentario de la carta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/actions/:idAction/comments?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "actions",
+                ":idAction",
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}"
+                },
+                {
+                  "key": "idAction",
+                  "value": "{{idComent}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC15: Validar NO borrar comentario en una carta Con IdAction invalido",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/actions/:idAction/comments?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "actions",
+                ":idAction",
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}"
+                },
+                {
+                  "key": "idAction",
+                  "value": "fnhfjfxynyh"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC16: Validar borrar un member de la carta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/idMembers/:idMember?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "idMembers",
+                ":idMember"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}"
+                },
+                {
+                  "key": "idMember",
+                  "value": "5e2ad8728a39eb2834565b93"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC17: Validar NO borrar un member de la carta con IdCard invalido",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/idMembers/:idMember?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "idMembers",
+                ":idMember"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}sgergdg"
+                },
+                {
+                  "key": "idMember",
+                  "value": "5e2ad8728a39eb2834565b93"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC18: Validar NO borrar un member de la carta con IdMember invalido",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/idMembers/:idMember?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "idMembers",
+                ":idMember"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}sgergdg"
+                },
+                {
+                  "key": "idMember",
+                  "value": "5e2ad8728a39eb2834565b93tfhft"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC19: Validar borrar un label de la carta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/idLabels/:idLabel?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "idLabels",
+                ":idLabel"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}"
+                },
+                {
+                  "key": "idLabel",
+                  "value": "{{idLabel}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC20: Validar NO borrar un label de la carta con IdCard invalido",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/idLabels/:idLabel?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "idLabels",
+                ":idLabel"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarsgrga}}"
+                },
+                {
+                  "key": "idLabel",
+                  "value": "{{idLabel}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC21: Validar NO borrar un label de la carta con IdLabel invalido",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/idLabels/:idLabel?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "idLabels",
+                ":idLabel"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}"
+                },
+                {
+                  "key": "idLabel",
+                  "value": "dsffefsf"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-32045 | TC22: Validar borrar una carta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{IdPrimeraCarta}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "idTablero",
+      "value": ""
+    },
+    {
+      "key": "idListBacklog",
+      "value": ""
+    },
+    {
+      "key": "idListActive",
+      "value": ""
+    },
+    {
+      "key": "idListDone",
+      "value": ""
+    },
+    {
+      "key": "idMember",
+      "value": ""
+    },
+    {
+      "key": "IdPrimeraCarta",
+      "value": ""
+    },
+    {
+      "key": "idLabel",
+      "value": ""
+    },
+    {
+      "key": "idComent",
+      "value": ""
+    }
+  ]
+}

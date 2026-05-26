@@ -1,0 +1,1525 @@
+{
+  "info": {
+    "_postman_id": "26b0863c-7cae-4da3-9a3c-2d1a5306237c",
+    "name": "GX2-31978 | Trello (API) | Card | Update Card's Cover",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33649383"
+  },
+  "item": [
+    {
+      "name": "PRC",
+      "item": [
+        {
+          "name": "PRC: Tablero",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idTablero\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/boards/?name=Tablero De Cover&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "boards",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Tablero De Cover"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Lista Cover Color",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idListColor\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/lists?name=Lista De Covers Color&idBoard={{idTablero}}&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Lista De Covers Color"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{idTablero}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Carta Color",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCartaColor\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "file",
+              "file": {}
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards?idList={{idListColor}}&key={{Key}}&token={{Token }}&name=Carta color ",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idListColor}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": "Carta color "
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Lista Cover Personalizado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idListPersonalizado\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/lists?name=Lista De Covers Personalizado&idBoard={{idTablero}}&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Lista De Covers Personalizado"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{idTablero}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Carta Personalizada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCartaPersonalizada\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_Url}}/cards?idList={{idListPersonalizado}}&key={{Key}}&token={{Token }}&name=Carta Personalizada",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idListPersonalizado}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": "Carta Personalizada"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Carta Personalizada 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCartaPersonalizada2\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_Url}}/cards?idList={{idListPersonalizado}}&key={{Key}}&token={{Token }}&name=Carta Personalizada 2",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idListPersonalizado}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": "Carta Personalizada 2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Carta Personalizada 3",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCartaPersonalizada3\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_Url}}/cards?idList={{idListPersonalizado}}&key={{Key}}&token={{Token }}&name=Carta Personalizada 3",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idListPersonalizado}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": "Carta Personalizada 3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Lista Cover Unsplash",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idListUnsplash\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/lists?name=Lista De Covers Unsplash&idBoard={{idTablero}}&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Lista De Covers Unsplash"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{idTablero}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Carta Unsplash",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCartaUnsplash\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards?idList={{idListUnsplash}}&key={{Key}}&token={{Token }}&name=Carta Unsplash",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idListUnsplash}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": "Carta Unsplash"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PRC: Carta Unsplash 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idCartaUnsplash 2\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards?idList={{idListUnsplash}}&key={{Key}}&token={{Token }}&name=Carta Unsplash 2",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idListUnsplash}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": "Carta Unsplash 2"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GX2-31979 | TS",
+      "item": [
+        {
+          "name": "GX2-31979 | TC1: Validar agregar un cover de un color solido por defecto a una carta.",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const colors = [\"pink\",\"yellow\",\"lime\",\"purple\", \"sky\", \"green\", \"blue\", \"black\", \"red\", \"blue\"]\r",
+                  "\r",
+                  "const nameColorCover = colors[Math.floor(Math.random() * colors.length)]\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"nameColor\", nameColorCover);"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n      \"cover\": {\r\n    \"color\": \"{{nameColor}}\",\r\n    \"size\": \"full\",\r\n    \"brightness\": \"light\"\r\n    \r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards/:id?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaColor}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-31979 | TC2: Validar NO agregar el cover a una carta con un color solido no permitido",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n      \"cover\": {\r\n    \"color\": \"rosado\",\r\n    \"size\": \"full\",\r\n    \"brightness\": \"light\"\r\n    \r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards/:id?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaColor}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-31979 | TC3:  Validar agregar desde ordenador un cover personalizado formato PNG a la carta",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "uuid": "af4ae3af-3338-4fd8-9428-df0f93f6bf23",
+                  "src": "postman-cloud:///1effa184-c270-4740-aa0e-69a7d5739078"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/attachments?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "attachments"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaPersonalizada}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-31979 | TC4: Validar agregar desde ordenador un cover personalizado formato GIF a la carta",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "uuid": "af4ae3af-3338-4fd8-9428-df0f93f6bf23",
+                  "src": "postman-cloud:///1effac2f-5e35-4310-9a82-59ce5f1700fa"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/attachments?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "attachments"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaPersonalizada2}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-31979 | TC5: Validar agregar desde ordenador un cover personalizado formato JPG  a la carta",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "uuid": "af4ae3af-3338-4fd8-9428-df0f93f6bf23",
+                  "src": "postman-cloud:///1effac36-3084-4db0-9c81-e01db4cb52a8"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/attachments?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "attachments"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaPersonalizada3}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-31979 | TC6: Validar agregar un cover \"personalizado\" a la carta desde la web",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n      \"cover\": {\r\n    \"url\": \"https://images.unsplash.com/photo-1734832360218-09cb0e158021?ixid=M3w3MDY2fDB8MXxjb2xsZWN0aW9ufDR8MzE3MDk5fHx8fHwyfHwxNzQxMjc3NTQyfA&ixlib=rb-4.0.3&w=2560&h=2048&q=90\",\r\n    \"size\": \"full\",\r\n    \"brightness\": \"light\"\r\n    \r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards/:id?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaUnsplash}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-31979 | TC7:  Validar NO agregar un cover \"personalizado\" a la carta desde la web con URL invalido",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n      \"cover\": {\r\n    \"url\": \"https://images.unsplash.com/photo-\",\r\n    \"size\": \"full\",\r\n    \"brightness\": \"light\"\r\n    \r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards/:id?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaUnsplash 2}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-31979 | TC8:  Validar actualizar el cover de la carta de color a un color diferente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n      \"cover\": {\r\n    \"color\": \"red\",\r\n    \"size\": \"full\",\r\n    \"brightness\": \"light\"\r\n    \r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards/:id?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaColor}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-31979 | TC9: Validar actualizar un cover de la web por otra imagen de la web en una carta.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n      \"cover\": {\r\n    \"url\": \"https://images.unsplash.com/photo-1739188366834-1281a22a1ac5?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D\",\r\n    \"size\": \"full\",\r\n    \"brightness\": \"light\"\r\n    \r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards/:id?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaUnsplash}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-31979 | TC10: Validar actualizar un cover del ordenador con un color por defecto aleatorio",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n      \"cover\": {\r\n    \"color\": \"sky\",\r\n    \"size\": \"full\",\r\n    \"brightness\": \"light\"\r\n    \r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards/:id?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaPersonalizada3}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-31979 | TC11: Validar actualizar el cover de un color por defecto por una imagen de la web",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n      \"cover\": {\r\n    \"url\": \"https://images.unsplash.com/photo-1740442829327-4d7a922811fa?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D\",\r\n    \"size\": \"full\",\r\n    \"brightness\": \"light\"\r\n    \r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards/:id?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaColor}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-31979 | TC12: NO agregar un cover al utilizar un idcard invalido",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n      \"cover\": {\r\n    \"color\": \"pink\",\r\n    \"size\": \"full\",\r\n    \"brightness\": \"light\"\r\n    \r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards/:id?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaColor}}yjtj7"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GX2-31979 | TC13: NO agregar un cover al utilizar un idcard null",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n      \"cover\": {\r\n    \"color\": \"pink\",\r\n    \"size\": \"full\",\r\n    \"brightness\": \"light\"\r\n    \r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_Url}}/cards/:id?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idComent\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/actions/comments?text=kgnoregodkg&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "actions",
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "kgnoregodkg"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaColor}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/actions/:idAction/comments?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "actions",
+                ":idAction",
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaColor}}"
+                },
+                {
+                  "key": "idAction",
+                  "value": "{{idComent}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"idLabel\",body[4].id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/boards/:id/labels?key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "boards",
+                ":id",
+                "labels"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idTablero}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/idLabels?key={{Key}}&token={{Token }}&value={{idLabel}}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "idLabels"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "value",
+                  "value": "{{idLabel}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaColor}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/cards/:id/labels?color=green&key={{Key}}&token={{Token }}&name=practica",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "cards",
+                ":id",
+                "labels"
+              ],
+              "query": [
+                {
+                  "key": "color",
+                  "value": "green"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                },
+                {
+                  "key": "name",
+                  "value": "practica"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCartaColor}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_Url}}/lists/:id/moveAllCards?idBoard={{idTablero}}&idList={{idListPersonalizado}}&key={{Key}}&token={{Token }}",
+              "host": [
+                "{{base_Url}}"
+              ],
+              "path": [
+                "lists",
+                ":id",
+                "moveAllCards"
+              ],
+              "query": [
+                {
+                  "key": "idBoard",
+                  "value": "{{idTablero}}"
+                },
+                {
+                  "key": "idList",
+                  "value": "{{idListPersonalizado}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token }}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idListColor}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "idTablero",
+      "value": ""
+    },
+    {
+      "key": "idList",
+      "value": ""
+    },
+    {
+      "key": "idCarta",
+      "value": ""
+    },
+    {
+      "key": "idListColor",
+      "value": ""
+    },
+    {
+      "key": "idCartaColor",
+      "value": ""
+    },
+    {
+      "key": "idListPersonalizado",
+      "value": ""
+    },
+    {
+      "key": "idCartaPersonalizada",
+      "value": ""
+    },
+    {
+      "key": "idListUnsplash",
+      "value": ""
+    },
+    {
+      "key": "idCartaUnsplash",
+      "value": ""
+    },
+    {
+      "key": "idCartaPersonalizada2",
+      "value": ""
+    },
+    {
+      "key": "idCartaPersonalizada3",
+      "value": ""
+    },
+    {
+      "key": "idCartaUnsplash 2",
+      "value": ""
+    },
+    {
+      "key": "Randomcolor",
+      "value": ""
+    },
+    {
+      "key": "Colores",
+      "value": ""
+    },
+    {
+      "key": "nameColor",
+      "value": ""
+    },
+    {
+      "key": "idComent",
+      "value": ""
+    },
+    {
+      "key": "idLabel",
+      "value": ""
+    }
+  ]
+}
