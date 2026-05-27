@@ -1,76 +1,69 @@
 # 🧪 QA API Portfolio — Jose Jimenez
 
-Portafolio de pruebas de API y base de datos, cubriendo múltiples plataformas y tecnologías con enfoque en testing profesional.
+API testing and database testing portfolio covering multiple platforms and technologies with a professional testing approach. | Portafolio de pruebas de API y base de datos, cubriendo múltiples plataformas y tecnologías con enfoque en testing profesional.
 
 ---
 
-## 👤 Autor
-
+## 👤 Author | Autor
 **Jose Jimenez**  
-QA Engineer en formación  
+QA Engineer  
 📧 engineerqajimenez@gmail.com  
 🐙 [github.com/engineerqajimenez-jpg](https://github.com/engineerqajimenez-jpg)  
 📅 2026
 
 ---
 
-## 🗂️ Proyectos
+## 🗂️ Projects | Proyectos
 
 ### 🔵 Trello API
-
-| Proyecto | Descripción | Casos de prueba | Herramienta |
+| Project | Description | Test Cases | Tool |
 |---|---|---|---|
-| [CheckItems](./trello/checkitems/) | Crear y obtener CheckItems en un Checklist | 20 | Postman |
-| [Card Cover](./trello/card-cover/) | Actualizar cover de tarjetas | 13 | Postman |
-| [Cards CRUD](./trello/cards-crud/) | Crear, modificar, mover y eliminar tarjetas | 21 | Postman |
+| [CheckItems](./trello/checkitems/) | Create and get CheckItems in a Checklist | 20 | Postman |
+| [Card Cover](./trello/card-cover/) | Update card covers | 13 | Postman |
+| [Cards CRUD](./trello/cards-crud/) | Create, modify, move and delete cards | 21 | Postman |
 
 ### 🟠 BookStore API (DemoQA)
-
-| Proyecto | Descripción | Casos de prueba | Herramienta |
+| Project | Description | Test Cases | Tool |
 |---|---|---|---|
-| [Account](./bookstore/account/) | Crear, obtener y eliminar usuarios | 25 | Postman |
-| [Grid](./bookstore/grid/) | Obtener y agregar libros a colección | 10 | Postman |
+| [Account](./bookstore/account/) | Create, get and delete users | 25 | Postman |
+| [Grid](./bookstore/grid/) | Get and add books to collection | 10 | Postman |
 
 ### 🟢 Sakila Database Testing
-
-| Proyecto | Descripción | Herramienta |
+| Project | Description | Tool |
 |---|---|---|
-| [Database](./sakila/database/) | Validación de estructura de tablas | SQL |
-| [Rental](./sakila/rental/) | Trazabilidad de tablas rental y payment | SQL |
-| [Customer](./sakila/customer/) | Consultas sobre tabla customer | SQL |
-| [Language](./sakila/language/) | Consultas sobre tabla language | SQL |
-| [Login](./sakila/login/) | Validación de acceso | SQL |
-| [Staff](./sakila/staff/) | Consultas sobre tabla staff | SQL |
+| [Database](./sakila/database/) | Table structure validation | SQL |
+| [Rental](./sakila/rental/) | Rental and payment table traceability | SQL |
+| [Customer](./sakila/customer/) | Customer table queries | SQL |
+| [Language](./sakila/language/) | Language table queries | SQL |
+| [Login](./sakila/login/) | Access validation | SQL |
+| [Staff](./sakila/staff/) | Staff table queries | SQL |
 
 ---
 
-## 🛠️ Herramientas utilizadas
-
-| Herramienta | Uso |
+## 🛠️ Tools | Herramientas
+| Tool | Usage |
 |---|---|
-| **Postman** | Ejecución y validación de requests API |
-| **SQL** | Database testing y trazabilidad |
-| **JWT** | Autenticación en APIs |
-| **Google Sheets** | Diseño de matrices de casos de prueba |
-| **Git / GitHub** | Control de versiones y portafolio |
+| **Postman** | API request execution and validation |
+| **SQL** | Database testing and traceability |
+| **JWT** | API authentication |
+| **Google Sheets** | Test case matrix design |
+| **Git / GitHub** | Version control and portfolio |
 
 ---
 
-## 📚 Técnicas aplicadas
-
-- ✅ Análisis de valores límite (Boundary Value Analysis)
-- ✅ Partición de equivalencia
-- ✅ Pruebas negativas y de campos vacíos
-- ✅ Pruebas CRUD completas
-- ✅ Encadenamiento de variables entre requests
-- ✅ Autenticación con JWT
-- ✅ Database testing con SQL
-- ✅ Trazabilidad entre tablas
+## 📚 Techniques Applied | Técnicas Aplicadas
+- ✅ Boundary Value Analysis
+- ✅ Equivalence Partitioning
+- ✅ Negative and empty field testing
+- ✅ Full CRUD testing
+- ✅ Variable chaining between requests
+- ✅ JWT authentication
+- ✅ Database testing with SQL
+- ✅ Table traceability
 
 ---
 
-## 📁 Estructura del repositorio
-
+## 📁 Repository Structure | Estructura del Repositorio
 ```
 qa-api-portfolio/
 ├── README.md
